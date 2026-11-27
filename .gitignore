@@ -1,0 +1,36 @@
+
+# Local secrets
+.env
+**/.env
+
+# Installed dependencies
+node_modules/
+**/node_modules/
+
+# Generated build and test output
+target/
+**/target/
+dist/
+**/dist/
+tmp_compile/
+tta-report/
+logs/
+allure-results/
+**/allure-results/
+allure-report/
+**/allure-report/
+.allure/
+**/.allure/
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
+blob-report/
+**/blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Local editor and temporary files
+.vscode/
+**/.vscode/
+~$*

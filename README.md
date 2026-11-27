@@ -2,13 +2,30 @@
 
 A collection of practical blueprints and examples for AI-assisted software testing.
 
+## Chapter 1: LLM Basics
+
+[LLM Fundamentals](./Chapter_01_LLM_Basics/LLM_Fundamentals.html) is a self-contained
+learning resource introducing large language model concepts.
+
 ## Chapter 2: Prompt Engineering
 
-The [PlaywrightFramework](./Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework/)
-is a TypeScript and Playwright Test framework for the observable Wingify/VWO login
-experience. It uses Page Object Model, environment-based credentials, axe accessibility
-checks, Allure reporting, and a PRD traceability matrix with explicit boundaries for
-requirements that need API, security, performance, infrastructure, or compliance testing.
+Chapter 2 contains RICE-POT prompt examples, anti-hallucination rules, and two login
+automation examples:
+
+- [Playwright login prompt](./Chapter_02_Prompt_Engineering/RICE_POT/Play_REALPROMPT_RICE_POT.md)
+- [Salesforce Selenium prompt](./Chapter_02_Prompt_Engineering/RICE_POT/REALPROMPT_RICE_POT.md)
+- [Anti-hallucination rules](./Chapter_02_Prompt_Engineering/anti-hallucination.rules.md)
+- [PlaywrightFramework](./Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework/)
+  is a TypeScript and Playwright Test framework for the observable Wingify/VWO login
+  experience. It uses Page Object Model, environment-based credentials, axe accessibility
+  checks, Allure reporting, and a PRD traceability matrix with explicit boundaries for
+  requirements that need API, security, performance, infrastructure, or compliance testing.
+- [SeleniumFramework](./Chapter_02_Prompt_Engineering/RICE_POT/SeleniumFramework/)
+  contains a Java, Selenium, TestNG, and Allure Salesforce login example.
+- [RICE-POT template](./Chapter_02_Prompt_Engineering/RICE_POT/Template_RICE_POT/Template.RICEPPOT.md)
+  provides a reusable prompt structure.
+
+The original planning notes are available in [AI tester Notes.docx](./AI%20tester%20Notes.docx).
 
 ### Run the Playwright framework
 
