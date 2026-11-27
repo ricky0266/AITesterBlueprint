@@ -15,6 +15,8 @@ automation examples:
 - [Playwright login prompt](./Chapter_02_Prompt_Engineering/RICE_POT/Play_REALPROMPT_RICE_POT.md)
 - [Salesforce Selenium prompt](./Chapter_02_Prompt_Engineering/RICE_POT/REALPROMPT_RICE_POT.md)
 - [Anti-hallucination rules](./Chapter_02_Prompt_Engineering/anti-hallucination.rules.md)
+- [VWO login test cases — with anti-hallucination rules](./Chapter_02_Prompt_Engineering/RICE_POT/VWO_LOGIN_RICEPOT_TEST_CASES.md)
+- [VWO login test cases — without anti-hallucination rules](./Chapter_02_Prompt_Engineering/RICE_POT/Template_RICE_POT/Template.RICEPPOT_without_antihalinuationrules.md)
 - [PlaywrightFramework](./Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework/)
   is a TypeScript and Playwright Test framework for the observable Wingify/VWO login
   experience. It uses Page Object Model, environment-based credentials, axe accessibility
