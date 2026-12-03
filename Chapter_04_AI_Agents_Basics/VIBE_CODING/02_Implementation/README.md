@@ -11,7 +11,7 @@ A lightweight Jira-to-test-plan app. It reads Jira issues only and generates dra
 
 ## Vercel readiness
 
-The project is structured for Vercel's Express support: `src/index.js` exports the Express app, API routes remain under `/api`, and `npm run build` writes static assets to `public/` for Vercel's CDN. Set this folder (`02_Implementation`) as the Vercel project root. Vercel serves the UI and backend; users provide their own Jira Cloud and Groq credentials per browser session. No provider secrets are required in Vercel environment variables.
+The project builds the Vite UI into `public/` for Vercel's CDN and routes `/api/*` to the Express handler in `api/[...path].js`. Set this folder (`02_Implementation`) as the Vercel project root. Users provide their own Jira Cloud and Groq credentials per browser session, so no provider secrets are required in Vercel environment variables.
 
 Each user enters an HTTPS Jira Cloud URL ending in `.atlassian.net`, email, Jira API token, and Groq API key in **Settings**. Values remain in the page's memory, are sent in request bodies to the backend and then to the relevant provider, and clear when the page is refreshed. They are not stored in browser storage or logged by the backend. Do not upload a raw `.env` file. The bundled template is `src/backend/TestPlan_Template.md`, copied from the supplied planning template for deployment.
 
