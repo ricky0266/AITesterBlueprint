@@ -1,9 +1,9 @@
 # Anti-Hallucination Rules
 
-- **Author:**
-- **Role:**
-- **Website:**
-- **LinkedIn:**
+- **Author:** 
+- **Role:** 
+- **Website:** 
+- **LinkedIn:** 
 
 ---
 

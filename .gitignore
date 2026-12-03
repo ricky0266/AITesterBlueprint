@@ -1,36 +1,19 @@
 
-# Local secrets
-.env
-**/.env
-
-# Installed dependencies
+# Playwright
 node_modules/
-**/node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
 
-# Generated build and test output
+# Local secrets and generated artifacts
+.env
+.vscode/settings.json
 target/
-**/target/
+.allure/
 dist/
-**/dist/
 tmp_compile/
 tta-report/
 logs/
 allure-results/
-**/allure-results/
-allure-report/
-**/allure-report/
-.allure/
-**/.allure/
-test-results/
-**/test-results/
-playwright-report/
-**/playwright-report/
-blob-report/
-**/blob-report/
-playwright/.cache/
-playwright/.auth/
-
-# Local editor and temporary files
-.vscode/
-**/.vscode/
-~$*

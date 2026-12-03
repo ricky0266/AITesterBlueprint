@@ -1,56 +1,26 @@
-# AITesterBlueprint
+# AI Tester Blueprint
 
-A collection of practical blueprints and examples for AI-assisted software testing.
+A learning workspace covering large language models, prompt engineering, QA automation, and AI-agent workflows.
 
-## Chapter 1: LLM Basics
+## Chapters
 
-[LLM Fundamentals](./Chapter_01_LLM_Basics/LLM_Fundamentals.html) is a self-contained
-learning resource introducing large language model concepts.
+1. [LLM Basics](./Chapter_01_LLM_Basics/LLM_Fundamentals.html) — introductory LLM concepts.
+2. [Prompt Engineering](./Chapter_02_Prompt_Engineering/) — prompting patterns, RICE-POT examples, anti-hallucination guidance, and a Playwright framework.
+3. [Prompt Engineering for QA](./Chapter_03_Prompt_Engineering_QA/) — CLEAR, CRISP, and STAR methods, reusable QA templates, and sample test artifacts.
+4. [AI Agents Basics](./Chapter_04_AI_Agents_Basics/) — Vibe Coding materials and a Jira test-plan generator.
+5. [AI Agents with n8n](./Chapter_05_AIAgents_n8n/) — Jira AI-agent workflow material.
 
-## Chapter 2: Prompt Engineering
+## Run the Chapter 4 app
 
-Chapter 2 contains RICE-POT prompt examples, anti-hallucination rules, and two login
-automation examples:
-
-- [Playwright login prompt](./Chapter_02_Prompt_Engineering/RICE_POT/Play_REALPROMPT_RICE_POT.md)
-- [Salesforce Selenium prompt](./Chapter_02_Prompt_Engineering/RICE_POT/REALPROMPT_RICE_POT.md)
-- [Anti-hallucination rules](./Chapter_02_Prompt_Engineering/anti-hallucination.rules.md)
-- [VWO login test cases — with anti-hallucination rules](./Chapter_02_Prompt_Engineering/RICE_POT/VWO_LOGIN_RICEPOT_TEST_CASES.md)
-- [VWO login test cases — without anti-hallucination rules](./Chapter_02_Prompt_Engineering/RICE_POT/Template_RICE_POT/Template.RICEPPOT_without_antihalinuationrules.md)
-- [PlaywrightFramework](./Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework/)
-  is a TypeScript and Playwright Test framework for the observable Wingify/VWO login
-  experience. It uses Page Object Model, environment-based credentials, axe accessibility
-  checks, Allure reporting, and a PRD traceability matrix with explicit boundaries for
-  requirements that need API, security, performance, infrastructure, or compliance testing.
-- [SeleniumFramework](./Chapter_02_Prompt_Engineering/RICE_POT/SeleniumFramework/)
-  contains a Java, Selenium, TestNG, and Allure Salesforce login example.
-- [RICE-POT template](./Chapter_02_Prompt_Engineering/RICE_POT/Template_RICE_POT/Template.RICEPPOT.md)
-  provides a reusable prompt structure.
-
-The original planning notes are available in [AI tester Notes.docx](./AI%20tester%20Notes.docx).
-
-### Run the Playwright framework
-
-From `Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework`:
+See the [implementation README](./Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Implementation/README.md). From that folder:
 
 ```powershell
 npm install
-npx playwright install chromium firefox webkit
-Copy-Item .env.example .env
-npm run test:headed
+npm run dev
 ```
 
-Set `VWO_USERNAME` and `VWO_PASSWORD` in `.env` only when approved test credentials are
-available. The valid-login test is skipped when they are not set. Never commit `.env` or
-production credentials.
+The app's frontend and Express API run locally. It is structured for Vercel's Express runtime, but this repository has not been deployed.
 
-To generate and open the Allure report after a run:
+## Credentials and safety
 
-```powershell
-npm run test:report
-npm run report:open
-```
-
-See the framework [README](./Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework/README.md)
-for setup details and the [PRD traceability matrix](./Chapter_02_Prompt_Engineering/RICE_POT/PlaywrightFramework/docs/PRD_TRACEABILITY.md)
-for coverage and testing limitations.
+The Chapter 4 app asks each user for Jira Cloud and Groq credentials in Settings. It keeps values in page memory for the session, clears them on refresh, and does not store them in browser storage. Never commit API tokens, `.env` files, or other credentials.

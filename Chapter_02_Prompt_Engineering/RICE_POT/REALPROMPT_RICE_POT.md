@@ -32,10 +32,10 @@ public class LoginPage {
 ```
 public LoginPage(WebDriver driver) { PageFactory.initElements(driver, this); }
 
-public void doLogin(String user, String pass) {
-    username.sendKeys(user);
-    password.sendKeys(pass);
-    loginButton.click();
+public void doLogin(String user, String pass) { 
+    username.sendKeys(user); 
+    password.sendKeys(pass); 
+    loginButton.click(); 
 }
 ```
 }

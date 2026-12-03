@@ -29,9 +29,9 @@ QA analyst producing a traceable functional and non-functional test plan for the
 
 ## E — Example of assertion traceability
 
-**Test Case ID:** TC-UI-001
-**PRD:** Authentication System — Login Process (PRD Functional Requirements, “Authentication System”)
-**Scenario:** Open the canonical login page.
+**Test Case ID:** TC-UI-001  
+**PRD:** Authentication System — Login Process (PRD Functional Requirements, “Authentication System”)  
+**Scenario:** Open the canonical login page.  
 **Expected Result:** The page renders the observed login form. The URL, page title, and expected controls are checked against the inspected UI; no behavior beyond that observation is assumed.
 
 ## P — Parameters and execution rules
