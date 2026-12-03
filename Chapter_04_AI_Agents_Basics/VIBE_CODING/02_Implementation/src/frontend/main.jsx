@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
@@ -23,6 +23,24 @@ function App() {
   const [jiraForm, setJiraForm] = useState({ baseUrl: "", email: "", token: "" });
   const [groqKey, setGroqKey] = useState("");
   const [connection, setConnection] = useState("");
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+
+    request("/api/dev-config")
+      .then(({ jiraBaseUrl, jiraEmail, jiraToken, groqApiKey }) => {
+        setJiraForm((current) => ({
+          ...current,
+          baseUrl: current.baseUrl || jiraBaseUrl,
+          email: current.email || jiraEmail,
+          token: current.token || jiraToken
+        }));
+        setGroqKey((current) => current || groqApiKey);
+      })
+      .catch((error) => {
+        setMessage(`Could not load local .env settings: ${error.message}`);
+      });
+  }, []);
 
   function showSettings() {
     setPage("settings");
@@ -148,7 +166,7 @@ function App() {
             <div className="card-title"><span className="integration-icon jira-color">◈</span><div><h2>Jira connection</h2><p>Read issue details securely from your workspace.</p></div></div>
             <label>Jira base URL<input value={jiraForm.baseUrl} onChange={(event) => setJiraForm({ ...jiraForm, baseUrl: event.target.value })} placeholder="https://your-team.atlassian.net" /></label>
             <label>Email<input value={jiraForm.email} onChange={(event) => setJiraForm({ ...jiraForm, email: event.target.value })} placeholder="you@company.com" /></label>
-            <label>API token<input value={jiraForm.token} onChange={(event) => setJiraForm({ ...jiraForm, token: event.target.value })} placeholder="Enter Jira API token" autoComplete="new-password" /></label>
+            <label>API token<input type="password" value={jiraForm.token} onChange={(event) => setJiraForm({ ...jiraForm, token: event.target.value })} placeholder="Enter Jira API token" autoComplete="new-password" /></label>
             <div className="settings-footer"><span className="muted-status">Credentials clear when this page is refreshed</span><button className="secondary-button" onClick={testJira} disabled={Boolean(busy)}>{busy === "jira" ? "Testing…" : "Test connection"}</button></div>
           </article>
 
