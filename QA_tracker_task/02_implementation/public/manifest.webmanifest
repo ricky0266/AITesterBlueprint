@@ -1,0 +1,12 @@
+{
+  "name": "NEXUS CareerOS",
+  "short_name": "NEXUS",
+  "description": "A private, local-first career workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#181a29",
+  "icons": [
+    { "src": "/nexus.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
